@@ -7,10 +7,14 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+  # The cargo group is off temporarily: dependabot's grouped cargo update is
+  # broken for a root manifest that is both a package and the workspace root
+  # and inherits deps with `workspace = true` (this repo's layout) - the run
+  # dies with `No Cargo.toml!` before touching a single dependency, so no
+  # update PR is ever opened. Regression in dependabot-core #17239, tracked as
+  # https://github.com/dependabot/dependabot-core/issues/17352. Restore
+  # `groups: cargo: patterns: ["*"]` once that is fixed.
   - package-ecosystem: cargo
     directory: /
     schedule:
       interval: weekly
-    groups:
-      cargo:
-        patterns: ["*"]
